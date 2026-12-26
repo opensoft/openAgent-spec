@@ -1,6 +1,6 @@
 # openAgent proposals
 
-The [architecture proposal](changes/establish-openagent-architecture/proposal.md) is open for review. The requirements describe proposed behavior. No change has been ratified or archived here.
+The [architecture proposal](changes/establish-openagent-architecture/proposal.md) was [ratified for implementation and isolated testing](changes/establish-openagent-architecture/ratification.md). Keep the change open through feature integration.
 
 From the root of `openAgent-spec`, or `spec/` in the assembly, run the following commands with the OpenSpec CLI.
 

@@ -1,6 +1,6 @@
 # Service design and decision record
 
-**Proposed.** Start with the [user walkthrough](../../../docs/architecture.md). See [service behavior](specs/collaboration-service/spec.md) for acceptance criteria.
+**Ratified for implementation and isolated testing.** Start with the [user walkthrough](../../../docs/architecture.md). See [service behavior](specs/collaboration-service/spec.md) for acceptance criteria.
 
 ## Context
 

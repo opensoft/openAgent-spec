@@ -1,6 +1,6 @@
 # A shared communication service for people and agents
 
-**Proposed for review.** The public repositories contain a design and acceptance criteria. They do not provide a hosted service or authorize a rollout.
+**Ratified on 2026-12-26.** [Decision and scope](ratification.md). The repositories contain the architecture and acceptance criteria. They do not provide a hosted service or authorize a rollout.
 
 ## Why
 
