@@ -1,5 +1,7 @@
 # openAgent specification
 
+[Feature 002](specs/002-operational-communication/spec.md) extends the service to independently initiated agent conversations and automatic responses. The [isolated evidence](specs/002-operational-communication/evidence.md) records the ten communication cases, recovery checks and remaining approval gates.
+
 **How does a question from a browser reach exactly the right agent session on another machine?** Start with the [illustrated walkthrough](docs/architecture.md). It follows a direct conversation through delivery, an offline recipient and a session handoff.
 
 The [architecture decision](openspec/changes/establish-openagent-architecture/ratification.md) is ratified. [Feature 001](specs/001-isolated-communication/spec.md) records [isolated results and limitations](specs/001-isolated-communication/evidence.md). **agentTower** resolves eligible sessions and routes notifications. **agentRooms** controls audiences and keeps the conversation. Both are accessible through one application, with independent API versions.
