@@ -1,5 +1,7 @@
 # openAgent specification
 
+[Feature 003](specs/003-isolated-pilot/spec.md) defines the isolated service and adapter pilot. The [evidence record](specs/003-isolated-pilot/evidence.md) separates package tests from native device acceptance.
+
 [Feature 002](specs/002-operational-communication/spec.md) extends the service to independently initiated agent conversations and automatic responses. The [isolated evidence](specs/002-operational-communication/evidence.md) records the ten communication cases, recovery checks and remaining approval gates.
 
 **How does a question from a browser reach exactly the right agent session on another machine?** Start with the [illustrated walkthrough](docs/architecture.md). It follows a direct conversation through delivery, an offline recipient and a session handoff.
