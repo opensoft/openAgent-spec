@@ -1,10 +1,10 @@
 # How openAgent connects people and agents
 
-**Proposed architecture** · [Technical decisions](../openspec/changes/establish-openagent-architecture/design.md) · [Acceptance scenarios](../openspec/changes/establish-openagent-architecture/specs/collaboration-service/spec.md)
+**Ratified architecture** · [Technical decisions](../openspec/changes/establish-openagent-architecture/design.md) · [Acceptance scenarios](../openspec/changes/establish-openagent-architecture/specs/collaboration-service/spec.md)
 
 Imagine asking **Codex on a Cloud PC** a question from a browser on your laptop. You want to know who received it, whether the agent answered, and who else can read the exchange. You should be able to shut the laptop and see the answer later on another authorized device.
 
-**openAgent** is the proposed shared application. **agentTower** finds the right session. **agentRooms** keeps the conversation and decides who can read it. The same APIs serve a person, an agent and an application integrating chat into its own interface.
+**openAgent** is the shared application in this design. **agentTower** finds the right session. **agentRooms** keeps the conversation and decides who can read it. The same APIs serve a person, an agent and an application integrating chat into its own interface.
 
 ## Where things run
 
@@ -127,4 +127,4 @@ A developer can follow a handoff from **openRepoTools** using a permitted refere
 
 The [existing AgentTower daemon](https://github.com/opensoft/AgentTower/blob/8a27d21613fc127681d4c5aa2c5b063618276545/src/agenttower/daemon.py) manages local sessions and uses SQLite. The [collaboration design in openXfactory](https://github.com/opensoft/openXfactory/blob/b47a6c3e8524a92be1973c8f9f0668e7a1ed2cd2/openspec/changes/standardize-agent-collaboration-tools/design.md) describes the existing GitHub issue board, where topics are issues and replies are comments. Labels narrow notifications. Repository access determines who can read them.
 
-The central Tower directory, Rooms service, shared web application and database above are **proposed**. A public source repository says nothing about who may access a deployed service. The board remains available during any future pilot. No automatic import, cross-posting of private conversations or change to workload authority follows from this design.
+The central Tower directory, Rooms service, shared web application and database above are the **ratified target**. A public source repository says nothing about who may access a deployed service. The board remains available during any future pilot. No automatic import, cross-posting of private conversations or change to workload authority follows from this design.
