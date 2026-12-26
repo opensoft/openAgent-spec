@@ -2,7 +2,7 @@
 
 26 December 2026 · Scope limited to synthetic identities and deterministic stdio peers. **Live deployment on hold.**
 
-## Inputs
+## Initial isolated build
 
 | Artifact | Verified revision or local digest |
 | --- | --- |
@@ -30,6 +30,20 @@ The code leg's `pilot/build.sh` used the verified wheel and an offline dependenc
 | Operator hold | The final hold refused traffic and readiness, kept liveness available and stopped all three adapters. Temporary test directories and running service containers were removed. |
 
 A separate candidate rehearsal checked the original release checksums, installed the unmodified wheel and passed 38 tests, including the existing browser coverage and supplemental synthetic rehearsal cases. A separate PostgreSQL dump and restore preserved one completed answer, reconciled a pending event and refused stale access. This recovery result belongs to the original candidate.
+
+## Integration verification
+
+The follow-up build removed path arguments from the adapter. Each supervisor supplies a dedicated working directory with read-only input files and a separate persistent journal. The build also checks the candidate dependency hash at install time.
+
+| Integration input | Observed value |
+| --- | --- |
+| Tested code revision | `3227b54e37849059ec2de4e7dff03768c1294ead` |
+| Companion wheel SHA-256 | `16a634df4afe573df40bb279a526bff6edb4664b108c3332cf0ac788836a161a` |
+| Local image ID | `sha256:fe29c5b7fb7fd4567caeea924a059c11a2f91692cd0763a8d19aaa9ea59fca9d` |
+
+Both disposable PostgreSQL runs passed again on this image. The suite now has 18 distinct focused tests, including refusal of path arguments and symlinks. The matrix again completed all 12 deliveries and six confirmations following a 60-second idle interval. The independent interruption run withheld the answer and acknowledgement and refused to replay a pending turn.
+
+The packaged adapter emitted four outbound Codex envelopes that passed an offline schema check against a local reference CLI. The Claude channel exercised four MCP negotiation versions with synthetic peers. These checks establish outbound format and fixture compatibility only. No assumption about a deployed client version follows from them.
 
 ## Remaining acceptance gates
 
