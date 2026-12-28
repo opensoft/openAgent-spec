@@ -59,6 +59,10 @@ An [earlier openMFA design note](https://github.com/opensoft/openMFA-spec/blob/d
 
 The full number is an object identifier, a public numbering scheme. It contains a free [company number from IANA](https://www.iana.org/assignments/enterprise-numbers/), which gives that company its own range under [RFC 9371](https://www.rfc-editor.org/rfc/rfc9371.html#section-1.1). `32473` is [reserved for examples](https://www.rfc-editor.org/rfc/rfc5612.html) and must be refused in real use. Systems store the full number as text, because software can round a long number.
 
+**Settled:** Opensoft requests its own company number for this. IANA lets the listed organization update its name and contact later, but the number inside existing agent numbers cannot change. IANA also suggests holding one company number and dividing it internally, so Opensoft keeps a list of its branches and gives one to openAgent.
+
+A company number proves nothing by itself, because anyone can write one down. Trust comes from openAgent's signature on the ID and from a check.
+
 **Recommended:**
 
 - Where a country has no county or state, use the closest official place of registration.
@@ -257,7 +261,6 @@ For example, Example Clinic East keeps its own registry. Its partners accept tho
 
 - What should this part be called? AgentTower already has a local agent registry, so "agentRegistry" could confuse readers.
 - What proof of its legal record must an organization give, and who checks it?
-- Which IANA company number does the full agent number use? It cannot change after the first real ID.
 - Who keeps the offline master key, and who can use it?
 - How long should an ID, an issuing key and a copy key last, and how often must an owner confirm a sign-out?
 - Which questions belong in the starter test set, and how is it updated without losing older baselines?

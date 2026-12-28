@@ -7,7 +7,8 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 - [ ] 1.1 Review the choices marked "Recommended" in the [design](design.md) and record each as accepted, changed or rejected.
 - [ ] 1.2 Decide the open questions that block building: the component's name, what proves an organization's legal record, the lifetimes used in tests and the sign-out reporting interval.
 - [ ] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside.
-- [ ] 1.4 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
+- [ ] 1.4 Request Opensoft's IANA company number. Once it is assigned, record the number, its contact and the branch reserved for openAgent. Keep using the example number until real IDs are approved.
+- [ ] 1.5 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
 
 ## 2. Agree on upstream changes
 
