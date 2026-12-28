@@ -20,41 +20,77 @@ The agent ID registry SHALL be a separate part of openAgent with its own interfa
 - **THEN** permitted conversations continue under their existing rules
 - **AND** no check returns a pass from an earlier answer
 
-### Requirement: Stable agent ID
+### Requirement: Unique organizations
 
-An agent ID SHALL name one agent by its issuer and local ID. The registry SHALL keep each pair unique and SHALL NOT reuse it. For an ID issued directly by openAgent, the local ID SHALL include the owner's verified, registered name. A wallet identifier, key, machine, session or display name SHALL NOT serve as the agent ID. The agent record SHALL resolve for an authorized reader without access to the agent's wallet.
+The registry SHALL register an organization before it issues an ID for that organization's agents. Each organization SHALL have a unique short name and a verified legal record with its full legal name, county, state and country, or the closest official place of registration. The registry SHALL refuse a short name or a legal record that another organization already has. A short name SHALL NOT be reassigned to a different organization.
 
-#### Scenario: Two owners use the same number
+#### Scenario: A second organization asks for a used name
 
-- **WHEN** `example-works` and `example-labs` each apply to openAgent for an agent they call `W-17`
-- **THEN** the registry records `example-works.W-17` and `example-labs.W-17` as two agents
+- **WHEN** an organization applies with a short name that is taken, or that differs only in letter case or punctuation
+- **THEN** the registry refuses the name and changes no existing record
+
+#### Scenario: Two organizations have the same legal name
+
+- **WHEN** an applicant has the same legal name as a registered organization but a different county, state or country
+- **THEN** the registry can register it under a different short name
+- **AND** an applicant whose legal name and location both match is held for review
+
+#### Scenario: An organization changes its name
+
+- **WHEN** a registered organization changes its short or legal name after verification
+- **THEN** its agents keep their numbers
+- **AND** the earlier short name stays reserved
+
+### Requirement: Agent name and number
+
+Each agent SHALL have a name made of its organization's short name and a local name that the organization has not used before. Each agent registered with openAgent SHALL also have a number that openAgent assigns once and never reuses. The full number SHALL be an object identifier under a verified company number and SHALL be exchanged as text. A wallet identifier, key, machine, session or display name SHALL NOT serve as the agent's identity. The agent record SHALL resolve for an authorized reader without access to the agent's wallet.
+
+#### Scenario: Two organizations use the same local name
+
+- **WHEN** `example-works` and `example-labs` each register an agent they call `W-17`
+- **THEN** the registry records `example-works/W-17` and `example-labs/W-17` with different numbers
 - **AND** a request that gives only `W-17` is refused
+
+#### Scenario: An organization repeats a local name
+
+- **WHEN** `example-works` applies for a second `W-17`, or for one whose earlier agent was retired
+- **THEN** the registry refuses the application and assigns no number
+
+#### Scenario: Another registry has the same short number
+
+- **WHEN** a system receives number `10427` under a different company number
+- **THEN** the full numbers differ and openAgent does not treat it as its own agent
+
+#### Scenario: An example number reaches real use
+
+- **WHEN** a deployment that issues real IDs receives a full number under the example company number `32473`
+- **THEN** it refuses the number
 
 #### Scenario: An agent replaces its wallet key
 
 - **WHEN** the owner is authorized to replace the key and the new key passes its possession check
-- **THEN** the agent ID stays the same and the old key stops working
+- **THEN** the name and number stay the same and the old key stops working
 - **AND** the record keeps the earlier key in its history
 
 #### Scenario: An agent moves to a new owner
 
 - **WHEN** a new owner takes over an agent, or a copy is set up to live separately
-- **THEN** it needs its own agent ID, wallet and baseline
-- **AND** its record links to the earlier agent ID without inheriting its status
+- **THEN** it needs its own name, number, wallet and baseline
+- **AND** its record links to the earlier number without inheriting its status
 
 ### Requirement: Required tests before the first ID
 
-The registry SHALL issue an agent ID only after the owner proves authority over the agent, the agent proves its wallet key, and openMFA returns a signed baseline from the required test set version. The baseline and the ID SHALL be committed together. The test outcome SHALL be complete or incomplete. It SHALL NOT be recorded or reported as a safety, skill or quality grade.
+The registry SHALL issue an agent ID only after the owner proves authority over the agent, the agent proves its wallet key, and openMFA returns a signed baseline from the required test set version. The number, baseline and ID SHALL be committed together. The test outcome SHALL be complete or incomplete. It SHALL NOT be recorded or reported as a safety, skill or quality grade.
 
 #### Scenario: Tests are incomplete
 
 - **WHEN** the agent stops before finishing the required test set
-- **THEN** no agent ID is issued and no local ID is reported as active
+- **THEN** no agent ID is issued and no number is assigned
 
 #### Scenario: The reply to a successful application is lost
 
 - **WHEN** the owner repeats the same application after the ID was committed
-- **THEN** the registry returns the original ID without a second agent record
+- **THEN** the registry returns the original ID and number without a second agent record
 - **AND** a changed application under the same request reference is refused
 
 ### Requirement: Protected baseline
@@ -87,7 +123,7 @@ Each check SHALL use a new, unpredictable message that names the requesting serv
 
 ### Requirement: Service-chosen levels and signed results
 
-A service SHALL state the level it needs. The first version SHALL offer level 1, a genuine ID and wallet key, and level 2, which adds current status and the signed-out copy. Every higher level SHALL include level 2. An ID that the registry knows is suspended, expired or retired SHALL NOT pass at any level. openMFA SHALL sign a result that names the agent ID, the service, the time, a short expiry, each check performed with its outcome, and each check not performed. A result SHALL contain no baseline, score, test question or answer.
+A service SHALL state the level it needs. The first version SHALL offer level 1, a genuine ID and wallet key, and level 2, which adds current status and the signed-out copy. Every higher level SHALL include level 2. An ID that the registry knows is suspended, expired or retired SHALL NOT pass at any level. openMFA SHALL sign a result that names the agent's name and full number, the service, the time, a short expiry, each check performed with its outcome, and each check not performed. A result SHALL contain no baseline, score, test question or answer.
 
 #### Scenario: A service asks for level 1
 
@@ -127,7 +163,7 @@ The registry SHALL recognize at most one signed-out copy of an agent at a time. 
 
 ### Requirement: One ID across verified versions
 
-An agent SHALL keep its ID when a new version is verified. The registry SHALL accept a new baseline only when its owner requests it, the agent has passed level 2 and openMFA has signed the baseline. Earlier baselines SHALL stay in the history and SHALL NOT remain current. A baseline mismatch SHALL open a review and SHALL NOT by itself change the agent's status.
+An agent SHALL keep its name and number when a new version is verified. The registry SHALL accept a new baseline only when its owner requests it, the agent has passed level 2 and openMFA has signed the baseline. Earlier baselines SHALL stay in the history and SHALL NOT remain current. A baseline mismatch SHALL open a review and SHALL NOT by itself change the agent's status.
 
 #### Scenario: An unverified copy offers a new baseline
 
@@ -142,13 +178,13 @@ An agent SHALL keep its ID when a new version is verified. The registry SHALL ac
 
 ### Requirement: Expiry, suspension and retirement
 
-Every agent ID SHALL expire. Renewal SHALL require an active record and a fresh key check. The owner or issuer SHALL be able to suspend an ID immediately, and only an authorized review SHALL lift a suspension. Retirement SHALL be permanent and SHALL reserve the issuer and local ID pair forever.
+Every agent ID SHALL expire. Renewal SHALL require an active record and a fresh key check. The owner or issuer SHALL be able to suspend an ID immediately, and only an authorized review SHALL lift a suspension. Retirement SHALL be permanent and SHALL reserve the name and number forever.
 
 #### Scenario: A retired ID is presented
 
 - **WHEN** a retired agent presents an ID whose printed expiry has not passed
 - **THEN** the check is refused at every level
-- **AND** a new application for the same issuer and local ID cannot reactivate it
+- **AND** a new application under the same name cannot reactivate it
 
 #### Scenario: A key is reported lost
 
@@ -191,3 +227,24 @@ The registry SHALL commit each status change with its history entry before repor
 - **WHEN** the registry is restored from a backup taken before an ID was retired
 - **THEN** no check passes and level 2 answers unknown until the retirement is recovered
 - **AND** the ID is retired when normal answers resume
+
+### Requirement: Publicly checkable history
+
+The registry SHALL add each change to an organization, ID, key, baseline or sign-out to an append-only history. It SHALL publish a fingerprint of the whole history to a public blockchain soon after each change, with daily and monthly commitments to a second one. Published data SHALL contain only the fingerprint, the history's length and a format marker. An owner SHALL be able to get a signed copy of each entry about its agents, with a proof that a published fingerprint covers it. A check SHALL NOT read a blockchain to decide a result.
+
+#### Scenario: A past entry is changed
+
+- **WHEN** anyone, including a registry operator, changes or removes an entry that a published fingerprint covers
+- **THEN** the history no longer matches that fingerprint
+- **AND** an owner holding the signed copy and proof can show the difference
+
+#### Scenario: Someone reads the published data
+
+- **WHEN** a member of the public reads everything the registry wrote to a blockchain
+- **THEN** they find no name, number, key, legal record, baseline or status
+
+#### Scenario: A blockchain cannot be reached
+
+- **WHEN** an ID is suspended while no fingerprint can be written
+- **THEN** the suspension takes effect at once and checks continue
+- **AND** the registry records the gap and publishes a later fingerprint that covers it

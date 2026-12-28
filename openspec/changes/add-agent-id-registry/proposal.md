@@ -11,10 +11,12 @@ Websites solved a similar problem with certificates from issuers that browsers t
 ## What Changes
 
 - Add an **agent ID registry** to openAgent as a third part beside agentTower and agentRooms, with its own storage, access rules and interface version.
-- Issue an **agent ID** that names the agent by issuer and local ID, for example `openagent / example-works.W-17`. The agent holds the ID and its key in its own openWallet.
+- Give each agent a readable **name**, its organization plus its own name, such as `example-works/W-17`. Give it a permanent **number**, such as `10427`, with a full form that is unique everywhere. No two organizations can share a name.
+- Issue an **agent ID**, a signed statement that ties the name and number to a key. The agent holds the ID and its key in its own openWallet. Only openAgent issues IDs in the first version.
 - Require a set of tests before the first ID. The answers become the agent's **baseline**, like the photo on an ID card. They are not a safety or skill grade.
 - Let a service ask openAgent to check an agent. openMFA runs the check against openAgent's record and signs a short-lived result. The service then makes its own decision.
 - Offer two levels of checking in the first version: a genuine ID with its wallet key, and current status with the signed-out copy. Record baselines and measure live challenges, but let no service rely on them yet.
+- Write a **fingerprint of the registry's history to public blockchains**, so nobody can change that history unnoticed, openAgent included. Names, numbers and records stay off the chain.
 
 **Scope change to ratify.** The [ratified architecture](../establish-openagent-architecture/design.md) lists issuing credentials as outside its scope. Accepting this proposal would allow openAgent to issue agent IDs and nothing else. Standing access, workload credentials and dispatch stay outside.
 
@@ -34,9 +36,9 @@ None. The `collaboration-service` requirements stay as ratified. An agent ID giv
 | --- | --- | --- |
 | openAgent | The registry, its interface and its storage | This proposal |
 | openMFA | A versioned starter test set, signed baselines, and a signed result that covers status as well as key possession | openMFA's owners |
-| openWallet | A holder type for an agent that stays the same agent across versions | openWallet's owners |
+| openWallet | A holder type for an agent that stays the same agent across versions, and its planned blockchain log as a shared component | openWallet's owners |
 | An agent's owner, such as a factory | Reports when a copy is signed out and checked in | Each owner |
 
-Neither upstream change exists yet, and the first ID cannot be issued until the starter test set does. The registry can be built and tested in isolation with synthetic agents while those proposals are reviewed.
+None of the upstream changes exists yet, and the first ID cannot be issued until the starter test set does. The registry can be built and tested in isolation with synthetic agents while those proposals are reviewed.
 
 Accredited organizations, their own registries and federation come after openAgent's registry. The [design](design.md#later-accredited-organizations-and-federation) records the rules already settled so that the first version does not block them.

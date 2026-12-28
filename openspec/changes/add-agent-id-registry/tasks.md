@@ -5,7 +5,7 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 ## 1. Settle the decisions
 
 - [ ] 1.1 Review the choices marked "Recommended" in the [design](design.md) and record each as accepted, changed or rejected.
-- [ ] 1.2 Decide the open questions that block building: the component's name, how an owner's name is verified, the lifetimes used in tests and the sign-out reporting interval.
+- [ ] 1.2 Decide the open questions that block building: the component's name, what proves an organization's legal record, the lifetimes used in tests and the sign-out reporting interval.
 - [ ] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside.
 - [ ] 1.4 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
 
@@ -13,7 +13,9 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 
 - [ ] 2.1 Propose a holder type to openWallet for an agent that continues across versions. Show that grants still depend on the latest verified version and that the existing agent type is unchanged.
 - [ ] 2.2 Propose signed baselines to openMFA, plus a result that covers status and sign-out. Keep the ratified possession profile intact.
-- [ ] 2.3 Ask the openMFA and openWallet owners to record openAgent as the official agent record, and decide whether openWallet's event log acts as an outside witness.
+- [ ] 2.3 Ask the openMFA and openWallet owners to record openAgent as the official agent record.
+- [ ] 2.4 Agree with openWallet on one shared log format, blockchain writer and checking tool. Recheck the chain facts in its design, including how long ordinary Kaspa nodes keep data.
+- [ ] 2.5 Record self-checking by services as a later openWallet change.
 
 ## 3. Define the starter test set
 
@@ -24,10 +26,12 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 ## 4. Build the registry in isolation
 
 - [ ] 4.1 Create the separate database, service role and migrations. Verify that Tower and Rooms roles cannot read it and that registry failure leaves conversations working.
-- [ ] 4.2 Implement application, issue, renewal, suspension and retirement. Interrupt each before and after commit and verify one outcome on retry.
-- [ ] 4.3 Store sealed baselines. Verify that registry operators, owners and services cannot read one and that a changed baseline is refused.
-- [ ] 4.4 Implement sign-out, confirmation and check-in. Race two sign-outs, let reports lapse and present an older copy.
-- [ ] 4.5 Restore a backup that predates a retirement, a key replacement and a sign-out. Verify that no check passes until the history is reconciled.
+- [ ] 4.2 Implement organization registration, agent names and numbers. Try taken and look-alike short names, matching legal records, repeated local names, a retired name and the example company number.
+- [ ] 4.3 Implement application, issue, renewal, suspension and retirement. Interrupt each before and after commit and verify one outcome on retry.
+- [ ] 4.4 Store sealed baselines. Verify that registry operators, owners and services cannot read one and that a changed baseline is refused.
+- [ ] 4.5 Implement sign-out, confirmation and check-in. Race two sign-outs, let reports lapse and present an older copy.
+- [ ] 4.6 Restore a backup that predates a retirement, a key replacement and a sign-out. Verify that no check passes until the history is reconciled.
+- [ ] 4.7 Build the append-only history and its fingerprints against recorded blockchain data, then a test network. Change a past entry and show that an owner can prove it. Verify that nothing published identifies an agent, and that a chain outage delays no suspension.
 
 ## 5. Demonstrate levels 1 and 2
 
@@ -39,5 +43,5 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 ## 6. Ask for separate decisions
 
 - [ ] 6.1 Request approval to record baselines and measure live challenges on the project's own agents. Report how often the right agent is rejected and the wrong one accepted.
-- [ ] 6.2 Request approval for any real ID, with the key custodian, lifetimes, hosting, recovery drill and stop conditions.
+- [ ] 6.2 Request approval for any real ID, with the key custodian, IANA company number, live blockchain writes, fee custody, legal review, lifetimes, hosting, recovery drill and stop conditions.
 - [ ] 6.3 Propose accreditation, organization registries and federation as a later change.
