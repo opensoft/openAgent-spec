@@ -1,6 +1,6 @@
 # Agent IDs that other services can check
 
-**Ratified on 2026-12-28 for implementation and isolated testing.** [Decision and scope](ratification.md). The [changes of 2026-12-29](alignment.md) are not approved yet. Real IDs, signing keys and deployment still need separate approval. [Design](design.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
+**Ratified on 2026-12-28 for implementation and isolated testing**, with [changes approved on 2026-12-29](alignment.md). [Decision and scope](ratification.md). Real IDs, signing keys and deployment still need separate approval. [Design](design.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
 
 ## Why
 

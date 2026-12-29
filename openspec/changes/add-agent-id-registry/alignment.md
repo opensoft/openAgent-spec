@@ -1,10 +1,10 @@
 # Changes to match openMFA and openWallet
 
-**Not approved yet.** The [ratified proposal](ratification.md) was written before the [openMFA](https://github.com/opensoft/openMFA-spec/blob/a2ec76b6bfdbfb1f9f07f436939369618363d45b/openspec/changes/add-agent-baselines-and-checks/design.md) and [openWallet](https://github.com/opensoft/openWallet-spec/blob/7391db3cf333f1553cfad8c67b6e0e5776a330be/openspec/changes/add-lasting-agent-wallet/design.md) drafts. Reading all three together on 2026-12-29 showed where openAgent had to change. The [design](design.md) and [requirements](specs/agent-id-registry/spec.md) now include the changes below. The ratification does not cover them.
+**Approved by the project owner on 2026-12-29.** The [ratified proposal](ratification.md) was written before the [openMFA](https://github.com/opensoft/openMFA-spec/blob/a2ec76b6bfdbfb1f9f07f436939369618363d45b/openspec/changes/add-agent-baselines-and-checks/design.md) and [openWallet](https://github.com/opensoft/openWallet-spec/blob/7391db3cf333f1553cfad8c67b6e0e5776a330be/openspec/changes/add-lasting-agent-wallet/design.md) drafts. Reading all three together on 2026-12-29 showed where openAgent had to change. The [design](design.md) and [requirements](specs/agent-id-registry/spec.md) now include the changes below. The [decision record](ratification.md) covers them.
 
 ## New choices
 
-Nobody has agreed to these yet. The design marks each one **Recommended**.
+These went beyond what the three proposals had already settled. All six were accepted as recommended.
 
 | Choice | Why |
 | --- | --- |

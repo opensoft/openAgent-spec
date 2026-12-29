@@ -1,12 +1,12 @@
 # Agent ID registry design
 
-**Ratified for implementation and isolated testing.** The [changes of 2026-12-29](alignment.md) that match it to openMFA and openWallet are not approved yet. [Decision](ratification.md) · [Proposal](proposal.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
+**Ratified for implementation and isolated testing.** It includes the [changes approved on 2026-12-29](alignment.md) that match it to openMFA and openWallet. [Decision](ratification.md) · [Proposal](proposal.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
 
 ## Context
 
 openAgent today has two parts. agentTower finds a running session, and agentRooms keeps conversations. Neither can tell an outside service that an agent is the one its ID names.
 
-This design adds a third part, **agentRegistrar**. The project owner settled its main choices on 2026-12-27 and the remaining recommendations on 2026-12-28, so every choice marked **Settled** is agreed. The [decision record](ratification.md) says what the ratification covers. Choices marked **Recommended** came with the [later changes](alignment.md) and still need a decision. What is still undecided is under [Open Questions](#open-questions).
+This design adds a third part, **agentRegistrar**. The project owner settled its main choices on 2026-12-27, the remaining recommendations on 2026-12-28 and the [later changes](alignment.md) on 2026-12-29, so every choice marked **Settled** is agreed. The [decision record](ratification.md) says what the ratification covers. What is still undecided is under [Open Questions](#open-questions).
 
 ### Words used here
 
@@ -97,7 +97,7 @@ This is what happens to the name and number when something changes.
 
 openWallet's [agent profile](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/specs/openxwallet-agent-profile/spec.md) treats a changed agent as a different agent and revokes its grants. A lasting agent needs a new holder type whose wallet continues while its grants still depend on the latest verified version. openWallet's [draft proposal](https://github.com/opensoft/openWallet-spec/blob/7391db3cf333f1553cfad8c67b6e0e5776a330be/openspec/changes/add-lasting-agent-wallet/proposal.md) adds one and leaves the existing agent type as it is.
 
-**Recommended:** retire the earlier ID when an agent gets a new owner. Its wallet ends then, so the ID could no longer pass a check anyway.
+**Settled:** retire the earlier ID when an agent gets a new owner. Its wallet ends then, so the ID could no longer pass a check anyway.
 
 ### 3. Record a baseline before the first ID
 
@@ -132,7 +132,7 @@ sequenceDiagram
 
 Only openMFA can read a baseline, and only during a test or check. The registry stores it sealed to openMFA and signed by openMFA, so registry operators can neither read it nor change it unnoticed. openMFA keeps its sealed copy only until the registry confirms storage or the run's deadline passes. One lost reply then does not force a full retest.
 
-The application needs a copy key because the main key never answers a test or a check. The main key signs the copy key's authorization, and the registry verifies that signature. **Recommended:** the first copy key becomes the agent's first sign-out when the ID is issued.
+The application needs a copy key because the main key never answers a test or a check. The main key signs the copy key's authorization, and the registry verifies that signature. **Settled:** the first copy key becomes the agent's first sign-out when the ID is issued.
 
 ### 4. Let each service choose a level
 
@@ -172,7 +172,7 @@ The result names the outcome, the level, the agent's name and number, the servic
 
 **How a service is named.** The agent's wallet signs only if the message names the service it is really connected to. Both sides must therefore use the same name.
 
-**Recommended:**
+**Settled:**
 
 - Use the service's domain name, which its connection already proves. The registry verifies the name before the first check.
 - Do not serve a service without a verified name until there is a safe way to name one.
@@ -204,7 +204,7 @@ Unknown never counts as active. The service decides what to do with an unknown r
 
 Each verified version gets a new baseline under the same name and number. The registry accepts one only when the owner requests it, the agent passes level 2 first, and openMFA signs the result. Until then the record still names the last verified version. Earlier baselines stay in the history and are no longer current.
 
-Permissions in the agent's wallet depend on its latest verified version, so the wallet must know which version that is. **Recommended:** the owner sends a fingerprint of the agent's declared setup with each version. The registry records it as the owner's statement and returns a reference to the new baseline. Neither one proves the setup, which stays a level 3 check for later.
+Permissions in the agent's wallet depend on its latest verified version, so the wallet must know which version that is. **Settled:** the owner sends a fingerprint of the agent's declared setup with each version. The registry records it as the owner's statement and returns a reference to the new baseline. Neither one proves the setup, which stays a level 3 check for later.
 
 A baseline mismatch opens a review. It never suspends or retires an ID by itself, because the error rates of these comparisons are unknown. **Settled.**
 
@@ -217,7 +217,7 @@ A baseline mismatch opens a review. It never suspends or retires an ID by itself
 
 The master signing key stays offline and only signs shorter-lived issuing keys. An issuing key signs new IDs until its lifetime ends. After that it signs nothing, but the IDs it already signed can still be checked until they expire.
 
-**Recommended:** a new main key proves itself by signing a copy key authorization, which the registry verifies. It never answers a check. A lost key can then be replaced while the ID is suspended and no check can pass.
+**Settled:** a new main key proves itself by signing a copy key authorization, which the registry verifies. It never answers a check. A lost key can then be replaced while the ID is suspended and no check can pass.
 
 **Settled for tests.** These are starting values and stay adjustable. Real IDs need their own approved values.
 

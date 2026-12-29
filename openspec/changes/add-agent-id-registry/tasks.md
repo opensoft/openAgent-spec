@@ -9,7 +9,7 @@ The project owner [ratified the proposal](ratification.md) on 2026-12-28. Implem
 - [x] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside. See the [decision record](ratification.md).
 - [ ] 1.4 Request Opensoft's IANA company number. Once it is assigned, record the number, its contact and the branch reserved for openAgent. Keep using the example number until real IDs are approved.
 - [ ] 1.5 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
-- [ ] 1.6 Review the [changes of 2026-12-29](alignment.md) and record each new choice as accepted, changed or rejected.
+- [x] 1.6 Review the [changes of 2026-12-29](alignment.md) and record each new choice as accepted, changed or rejected. All were accepted that day.
 
 ## 2. Agree on upstream changes
 
