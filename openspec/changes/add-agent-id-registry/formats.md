@@ -54,7 +54,9 @@ The ratified challenge and challenge proof are used as they are. The application
 - An ID that verifies but is not in the registry is refused. Someone who steals an old issuing key could backdate an ID, but the registry has no record of it.
 - The example company number `32473` is refused in real use.
 
-## Choices that need a decision
+## Agreed choices
+
+The project owner agreed to these choices on 2026-12-29. Agreeing to a choice does not ratify a format.
 
 | Choice | Why |
 | --- | --- |
@@ -63,7 +65,7 @@ The ratified challenge and challenge proof are used as they are. The application
 | Give a registry a short name for records and a domain name for its role as a service | Its web address can then change without replacing every ID |
 | Write organization short names in lower-case letters, digits and hyphens | Names that differ only by case or punctuation are already refused |
 
-openWallet's and openMFA's pages list their own choices.
+openWallet's and openMFA's pages list the other agreed choices.
 
 ## Found while testing
 
