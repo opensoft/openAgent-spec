@@ -1,11 +1,11 @@
 # Delivery sequence
 
-Work begins only after the project owner ratifies the [proposal](proposal.md). Use synthetic owners, agents and signing keys throughout sections 1 to 5. Those sections issue no real ID.
+Sections 2 to 6 begin only after the project owner ratifies the [proposal](proposal.md). Use synthetic owners, agents and signing keys throughout sections 1 to 5. Those sections issue no real ID.
 
 ## 1. Settle the decisions
 
-- [ ] 1.1 Review the choices marked "Recommended" in the [design](design.md) and record each as accepted, changed or rejected.
-- [ ] 1.2 Decide the open questions that block building: the component's name, what proves an organization's legal record, the lifetimes used in tests and the sign-out reporting interval.
+- [x] 1.1 Review the recommended choices in the [design](design.md) and record each as accepted, changed or rejected. All were accepted on 2026-12-28.
+- [x] 1.2 Decide the questions that block building: the component's name, what proves an organization's legal record, the lifetimes used in tests and the sign-out confirmation interval. Recorded in the design on 2026-12-28.
 - [ ] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside.
 - [ ] 1.4 Request Opensoft's IANA company number. Once it is assigned, record the number, its contact and the branch reserved for openAgent. Keep using the example number until real IDs are approved.
 - [ ] 1.5 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
@@ -27,10 +27,10 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 ## 4. Build the registry in isolation
 
 - [ ] 4.1 Create the separate database, service role and migrations. Verify that Tower and Rooms roles cannot read it and that registry failure leaves conversations working.
-- [ ] 4.2 Implement organization registration, agent names and numbers. Try taken and look-alike short names, matching legal records, repeated local names, a retired name and the example company number.
-- [ ] 4.3 Implement application, issue, renewal, suspension and retirement. Interrupt each before and after commit and verify one outcome on retry.
+- [ ] 4.2 Implement organization registration, agent names and numbers. Try taken and look-alike short names, the same legal name in two places, a repeated registration number, an unconfirmed registration record, repeated local names, a retired name and the example company number.
+- [ ] 4.3 Implement application, issue, renewal, suspension and retirement. Interrupt each before and after commit and verify one outcome on retry. Use a controllable clock to end an issuing key before an ID it signed.
 - [ ] 4.4 Store sealed baselines. Verify that registry operators, owners and services cannot read one and that a changed baseline is refused.
-- [ ] 4.5 Implement sign-out, confirmation and check-in. Race two sign-outs, let reports lapse and present an older copy.
+- [ ] 4.5 Implement sign-out, confirmation and check-in. Race two sign-outs, miss one confirmation and then two, let a copy key expire and present an older copy.
 - [ ] 4.6 Restore a backup that predates a retirement, a key replacement and a sign-out. Verify that no check passes until the history is reconciled.
 - [ ] 4.7 Build the append-only history and its fingerprints against recorded blockchain data, then a test network. Change a past entry and show that an owner can prove it. Verify that nothing published identifies an agent, and that a chain outage delays no suspension.
 
@@ -44,5 +44,5 @@ Work begins only after the project owner ratifies the [proposal](proposal.md). U
 ## 6. Ask for separate decisions
 
 - [ ] 6.1 Request approval to record baselines and measure live challenges on the project's own agents. Report how often the right agent is rejected and the wrong one accepted.
-- [ ] 6.2 Request approval for any real ID, with the key custodian, IANA company number, live blockchain writes, fee custody, legal review, lifetimes, hosting, recovery drill and stop conditions.
+- [ ] 6.2 Request approval for any real ID, with proof of an applicant's authority, the key custodian, IANA company number, live blockchain writes, fee custody, legal review, lifetimes, hosting, recovery drill and stop conditions.
 - [ ] 6.3 Propose accreditation, organization registries and federation as a later change.

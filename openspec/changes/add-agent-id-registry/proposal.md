@@ -10,8 +10,8 @@ Websites solved a similar problem with certificates from issuers that browsers t
 
 ## What Changes
 
-- Add an **agent ID registry** to openAgent as a third part beside agentTower and agentRooms, with its own storage, access rules and interface version.
-- Give each agent a readable **name**, its organization plus its own name, such as `example-works/W-17`. Give it a permanent **number**, such as `10427`, with a full form that is unique everywhere. No two organizations can share a name.
+- Add **agentRegistrar** to openAgent as a third part beside agentTower and agentRooms. It issues agent IDs and keeps the **agent ID registry**, with its own storage, access rules and interface version.
+- Give each agent a readable **name**, its organization plus its own name, such as `example-works/W-17`. Give it a permanent **number**, such as `10427`, with a full form that is unique everywhere. No two organizations can share a short name, and openAgent checks each one against its official registration record.
 - Issue an **agent ID**, a signed statement that ties the name and number to a key. The agent holds the ID and its key in its own openWallet. Only openAgent issues IDs in the first version.
 - Require a set of tests before the first ID. The answers become the agent's **baseline**, like the photo on an ID card. They are not a safety or skill grade.
 - Let a service ask openAgent to check an agent. openMFA runs the check against openAgent's record and signs a short-lived result. The service then makes its own decision.
@@ -34,7 +34,7 @@ None. The `collaboration-service` requirements stay as ratified. An agent ID giv
 
 | Project | What this proposal needs | Who decides |
 | --- | --- | --- |
-| openAgent | The registry, its interface and its storage | This proposal |
+| openAgent | agentRegistrar, its interface and its storage | This proposal |
 | openMFA | A versioned starter test set, signed baselines, and a signed result that covers status as well as key possession | openMFA's owners |
 | openWallet | A holder type for an agent that stays the same agent across versions, and its planned blockchain log as a shared component | openWallet's owners |
 | An agent's owner, such as a factory | Reports when a copy is signed out and checked in | Each owner |

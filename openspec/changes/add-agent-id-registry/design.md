@@ -6,12 +6,13 @@
 
 openAgent today has two parts. agentTower finds a running session, and agentRooms keeps conversations. Neither can tell an outside service that an agent is the one its ID names.
 
-This design adds a third part. The project owner settled its direction and its main choices on 2026-12-27, marked **Settled** below. Choices marked **Recommended** still need a decision. Settled choices do not ratify this proposal.
+This design adds a third part, **agentRegistrar**. The project owner settled its main choices on 2026-12-27 and the remaining recommendations on 2026-12-28, so every choice marked **Settled** is agreed. That does not ratify this proposal. What is still undecided is under [Open Questions](#open-questions).
 
 ### Words used here
 
 | Term | Meaning |
 | --- | --- |
+| **agentRegistrar** | The part of openAgent that issues agent IDs and keeps the agent ID registry. "The registry" below means this part and its records. AgentTower's local agent registry is something else. |
 | **Organization** | A registered owner of agents, with a unique short name and a legal record behind it |
 | **Agent name** | The organization's short name plus the agent's own name, such as `example-works/W-17` |
 | **Agent number** | A permanent number that only one agent ever has, such as `10427` |
@@ -34,15 +35,13 @@ This design adds a third part. The project owner settled its direction and its m
 
 | Part | Job | Does not |
 | --- | --- | --- |
-| openAgent registry | Issues IDs and keeps the official record, including the baseline | Run the checks or grant access |
+| agentRegistrar | Issues IDs and keeps the official record, including the baseline | Run the checks or grant access |
 | openWallet | Holds the agent's ID and key | Keep the register |
 | openMFA | Runs the tests and checks, and signs the results | Keep agent records |
 | Owner | Signs one copy out at a time and reports check-in. Keeps work history, lessons and client information. | Mark its own agent as checked |
 | Service | Chooses the level it needs and decides what the agent may do | Read a baseline |
 
-**Settled:** this split, and the registry as a separate part of openAgent with its own storage and access rules.
-
-**Recommended:** a separate PostgreSQL database with its own service role and backups. Tower and Rooms share a database because a message and its delivery request must commit together. The registry has no such need. It also has to remember retired IDs forever, which calls for a different recovery plan.
+**Settled:** this split, the name agentRegistrar, and a separate part of openAgent with its own storage and access rules. It gets its own PostgreSQL database, service role and backups. Tower and Rooms share a database because a message and its delivery request must commit together. The registry has no such need. It also has to remember retired IDs forever, which calls for a different recovery plan.
 
 An [earlier openMFA design note](https://github.com/opensoft/openMFA-spec/blob/d88c70e1716276da0272275cd559de20c9a3f325/ideation/brainstorm/openmfa-agent-authentication.md) places certifier and certification records in openWallet's event log. The newer direction makes openAgent the official record, so that note needs updating upstream. The blockchain part of that log is reused in [decision 9](#9-let-anyone-check-the-history).
 
@@ -50,12 +49,16 @@ An [earlier openMFA design note](https://github.com/opensoft/openMFA-spec/blob/d
 
 | Part | Example | Rule |
 | --- | --- | --- |
-| Organization | `example-works` | A short name that no other organization can use. Behind it, openAgent keeps the full legal name, county, state and country. That combination must be unique too. |
+| Organization | `example-works` | A short name that no other organization can use. Behind it, openAgent keeps a legal record that must be unique too. |
 | Agent name | `example-works/W-17` | Each organization runs its own names and must not repeat one. openAgent refuses a repeat. |
 | Agent number | `10427` | Assigned by openAgent once and never reused. People can use the short form. |
 | Full number | `1.3.6.1.4.1.32473.1.10427` | The form systems exchange. It cannot clash with a number from any other registry. |
 
 **Settled:** both the name and the number, unique organization names backed by a legal record, and a short number with the full form behind it.
+
+**The legal record. Settled.** It holds the organization's full legal name, the county, state and country where it is registered, and its registration number there. The place and number together identify the organization. A mailing address does not, because a company can be registered in one state and receive mail in another. Two companies with the same legal name can therefore both register, each with its own short name.
+
+The organization supplies its official registration record. A reviewer at openAgent compares it with the public register before accepting the organization, and the registry records who checked it and when. This proves that the organization exists. It does not prove that the applicant may act for it, which is still an open question.
 
 The full number is an object identifier, a public numbering scheme. It contains a free [company number from IANA](https://www.iana.org/assignments/enterprise-numbers/), which gives that company its own range under [RFC 9371](https://www.rfc-editor.org/rfc/rfc9371.html#section-1.1). `32473` is [reserved for examples](https://www.rfc-editor.org/rfc/rfc5612.html) and must be refused in real use. Systems store the full number as text, because software can round a long number.
 
@@ -63,7 +66,7 @@ The full number is an object identifier, a public numbering scheme. It contains 
 
 A company number proves nothing by itself, because anyone can write one down. Trust comes from openAgent's signature on the ID and from a check.
 
-**Recommended:**
+**Also settled:**
 
 - Where a country has no county or state, use the closest official place of registration.
 - If an organization changes its short or legal name, its agents keep their numbers. The old short name stays reserved.
@@ -82,12 +85,12 @@ The wallet proves the ID. It is not the identity. openWallet's [core rules](http
 
 This is what happens to the name and number when something changes.
 
-| Event | Name and number | Status |
-| --- | --- | --- |
-| New machine, key or wallet | Same | Recommended |
-| New verified version, or a career change | Same | Settled |
-| New owner | New, with a link to the earlier number | Settled |
-| A copy set up to live separately | New, with a link to the original | Settled |
+| Event | Name and number |
+| --- | --- |
+| New machine, key or wallet | Same |
+| New verified version, or a career change | Same |
+| New owner | New, with a link to the earlier number |
+| A copy set up to live separately | New, with a link to the original |
 
 openWallet's [agent profile](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/specs/openxwallet-agent-profile/spec.md) treats a changed agent as a different agent and revokes its grants. A lasting agent needs a new holder type whose wallet continues while its grants still depend on the latest verified version. That is an upstream proposal. The existing agent type should stay as it is.
 
@@ -111,7 +114,7 @@ sequenceDiagram
 
 **Settled:** no ID is issued until the agent completes the required tests. The tests set the baseline and are not a grade.
 
-**The starter test set does not exist yet**, so it comes first. Recommended shape:
+**The starter test set does not exist yet**, so it comes first. Its shape is settled:
 
 - Keep it small and versioned. Every baseline names the test set version that produced it.
 - Start with two kinds of question: free choices with no right answer, and made-up situations where the agent's own rules decide the response. Add tool use when it can be tested harmlessly.
@@ -130,7 +133,7 @@ Only openMFA can read a baseline, and only during a test or check. The registry 
 | 3 | Level 2, plus the setup matches the verified version | Later |
 | 4 | Level 2, plus a live challenge matches the baseline | Measured only |
 
-**Settled:** the four checks, and that services rely only on the first two for now. **Recommended:** levels 3 and 4 always include level 2. A perfect copy that also holds the key could pass everything except the sign-out check.
+**Settled:** the four checks, that services rely only on the first two for now, and that levels 3 and 4 always include level 2. A perfect copy that also holds the key could pass everything except the sign-out check.
 
 ```mermaid
 sequenceDiagram
@@ -159,20 +162,20 @@ The result names the agent's name and number, the service, the time, the expiry,
 
 One copy of an agent is active at a time. The wallet's main key stays off the node where the copy runs.
 
-1. The owner signs a copy out. The main key authorizes a short-lived **copy key**.
+1. The owner signs a copy out. The main key authorizes a short-lived **copy key**. A copy that runs longer than its key needs a fresh one, also authorized by the main key.
 2. The owner reports the sign-out. The registry makes that copy key current and advances the sign-out number.
-3. The owner confirms the sign-out at regular intervals until it reports check-in.
+3. The owner confirms the sign-out at a set interval, every 15 minutes in tests, until it reports check-in. After two confirmations in a row are missed, the answer becomes unknown.
 
 | What the registry knows | Level 2 answer |
 | --- | --- |
-| ID active, sign-out confirmed recently, copy key matches | Passed |
-| ID active, but the owner's reports have stopped | **Status unknown** |
+| ID active, sign-out confirmed in time (within 30 minutes in tests), copy key matches | Passed |
+| ID active, but two confirmations in a row were missed | **Status unknown** |
 | Checked in, replaced by a newer sign-out, or copy key expired | Refused |
 | ID suspended, expired or retired | Refused |
 
 Level 1 does not ask which copy is answering. An older copy can still pass it until its copy key expires or is revoked, so level 1 suits only low-risk uses. An ID that openAgent knows is suspended, expired or retired passes at no level.
 
-Unknown never counts as active. The service decides what to do with an unknown result, and the registry never upgrades it. **Settled:** one active copy at a time, signed out by the factory, with the main key kept off the node, a short-lived key for the running copy, and an unknown answer when reports stop. **Recommended:** the limits on level 1.
+Unknown never counts as active. The service decides what to do with an unknown result, and the registry never upgrades it. **Settled:** one active copy at a time, signed out by the factory, with the main key kept off the node, a short-lived key for the running copy, an unknown answer when reports stop, and the limits on level 1.
 
 ### 6. Keep one ID across versions
 
@@ -186,7 +189,16 @@ A baseline mismatch opens a review. It never suspends or retires an ID by itself
 - **Suspension.** The owner or the issuer can suspend an ID at once, for example after a lost key. An authorized review can lift it.
 - **Retirement.** Permanent. The name and number stay reserved forever.
 
-The master signing key stays offline and only signs shorter-lived issuing keys. Lifetimes are open questions.
+The master signing key stays offline and only signs shorter-lived issuing keys. An issuing key signs new IDs until its lifetime ends. After that it signs nothing, but the IDs it already signed can still be checked until they expire.
+
+**Settled for tests.** These are starting values and stay adjustable. Real IDs need their own approved values.
+
+| Setting | Value in tests |
+| --- | --- |
+| Agent ID | 1 year |
+| Issuing key | 90 days |
+| Copy key | 24 hours |
+| Sign-out confirmation | Every 15 minutes, unknown after two in a row are missed |
 
 ### 8. Keep IDs separate from permission
 
@@ -215,21 +227,19 @@ A missed or delayed write never holds up a suspension and never makes an ID acti
 
 This reuses the [blockchain log design](https://github.com/opensoft/openWallet-spec/blob/d08d445246149792b6e9e75e7b45c6a59dc311d2/ideation/brainstorm/wallet-event-log-and-anchors.md) that the project owner chose for openWallet on 2026-12-09. That design is a brainstorm and nothing is built. openAgent keeps its own history and should share openWallet's log format, writer and checking tool instead of building a second set.
 
-**Settled:** use blockchain, and start with fingerprints of the history. Putting each agent's current status on the chain stays a later pilot. **Recommended:** test with recorded data and test networks first. Require live writes before the first real ID, after a review of who holds the fee money and which laws apply.
+**Settled:** use blockchain, and start with fingerprints of the history. Putting each agent's current status on the chain stays a later pilot. Test with recorded data and test networks first. Live writes must work before the first real ID, after a review of who holds the fee money and which laws apply.
 
 ## Later: accredited organizations and federation
 
-**Settled:** only openAgent issues IDs in the first version. Each ID names its issuer from the start, so these rules can follow without a new format.
+**Settled:** only openAgent issues IDs in the first version. Each ID names its issuer from the start, so these settled rules can follow without a new format:
 
-| Rule | Status |
-| --- | --- |
-| An organization accredited by openAgent can issue IDs | Settled |
-| An accredited organization can issue only for its own agents, under its own name | Recommended. A [proposed openWallet change](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-trust-anchors-and-machine-holders/specs/openxwallet/spec.md) limits issuers in the same way. |
-| A certified organization may run its own registry, and openMFA can check against it | Settled |
-| An ID held only in an organization's registry works in that organization, in systems that respect it and in systems federated with it | Settled |
-| An agent registered with openAgent is recognized anywhere that trusts openAgent | Settled |
-| Federation does not extend to a partner's partners | Recommended |
-| An agent may hold both kinds of ID, and the openAgent one needs its own fresh baseline | Recommended |
+- An organization accredited by openAgent can issue IDs.
+- An accredited organization can issue only for its own agents, under its own name. A [proposed openWallet change](https://github.com/opensoft/openWallet-spec/blob/f32c695d6cbd05c54b4e0de20deb9b58b832483b/openspec/changes/add-trust-anchors-and-machine-holders/specs/openxwallet/spec.md) limits issuers in the same way.
+- A certified organization may run its own registry, and openMFA can check against it.
+- An ID held only in an organization's registry works in that organization, in systems that respect it and in systems federated with it.
+- An agent registered with openAgent is recognized anywhere that trusts openAgent.
+- Federation does not extend to a partner's partners.
+- An agent may hold both kinds of ID, and the openAgent one needs its own fresh baseline.
 
 For example, Example Clinic East keeps its own registry. Its partners accept those IDs, and Example Clinic West does not. If the same agent is registered with openAgent, both clinics can recognize it. Each still decides what the agent may do.
 
@@ -241,8 +251,9 @@ For example, Example Clinic East keeps its own registry. Its partners accept tho
 | Someone copies an agent together with its current copy key | Short key lifetimes and a non-exportable key where the node supports one. Levels 1 and 2 cannot tell two holders of the same key apart. |
 | openAgent changes a record it also signs | Published fingerprints and owners' signed copies make the change visible. openMFA also signs each baseline. |
 | A blockchain is unavailable, or its rules or costs change | Checks keep working because they never read the chain. Two chains are used, and the writer sits behind a small interface so that one can be replaced. |
-| Two organizations claim the same legal name | Hold the second application for review. Never tell them apart by spelling alone. |
-| An owner stops reporting | The answer becomes unknown, never active. |
+| Two organizations have the same legal name | Tell them apart by place of registration and registration number, never by spelling alone. Hold an unclear case for review. |
+| Someone applies in the name of a company it does not represent | A public registration record cannot rule this out. Settle how an applicant proves its authority before any real ID. |
+| An owner stops reporting | The answer becomes unknown, never active. With the test values, a copy can still pass level 2 for up to 30 minutes after the last confirmation. |
 | A restored backup brings back a retired ID or an old sign-out | Stop issuing and pass no check until history is reconciled. |
 | A registry outage blocks services | Each service sets its own fallback. openAgent never returns a stale pass. |
 | Checks reveal where an agent is used | Keep check logs restricted and short-lived, with no public search or directory. |
@@ -253,16 +264,18 @@ For example, Example Clinic East keeps its own registry. Its partners accept tho
 2. Build the registry in isolation with synthetic owners, agents and signing keys.
 3. Demonstrate levels 1 and 2, recovery and refusal cases. Run the starter test set on synthetic agents.
 4. Seek separate approval to measure baselines and live challenges on the project's own agents.
-5. Seek separate approval for any real ID, including key custody, the IANA company number, live blockchain writes and hosting.
+5. Seek separate approval for any real ID, including key custody, lifetimes, the IANA company number, live blockchain writes and hosting.
 
 **Rollback:** stop issuing and answer unknown. Keep the history, the reserved IDs and the ability to retire. Rooms and Tower continue unaffected.
 
 ## Open Questions
 
-- What should this part be called? AgentTower already has a local agent registry, so "agentRegistry" could confuse readers.
-- What proof of its legal record must an organization give, and who checks it?
+None of these blocks building the registry in isolation with synthetic agents.
+
+- How does an applicant prove that it may act for an organization?
+- How does an organization with no public registration, such as some government bodies, prove its legal record? What happens when a company moves its registration to another place?
 - Who keeps the offline master key, and who can use it?
-- How long should an ID, an issuing key and a copy key last, and how often must an owner confirm a sign-out?
+- Which lifetimes and confirmation interval should real IDs use, once tests show how the starting values behave?
 - Which questions belong in the starter test set, and how is it updated without losing older baselines?
 - How often do live challenges reject the right agent or accept the wrong one? No prototype exists.
 - Who holds the money for blockchain fees, and what legal review do live writes need?

@@ -1,12 +1,12 @@
 ## Purpose
 
-Define how openAgent issues, stores, checks and retires agent IDs so that a service can recognize an agent without treating its ID as permission.
+Define how openAgent issues, stores, checks and retires agent IDs so that a service can recognize an agent without treating its ID as permission. The part of openAgent that does this is agentRegistrar. In these requirements, "the registry" means agentRegistrar and the agent ID registry it keeps.
 
 ## ADDED Requirements
 
 ### Requirement: Separate registry
 
-The agent ID registry SHALL be a separate part of openAgent with its own interface version, storage, service role and backups. agentTower and agentRooms SHALL NOT read or write its storage directly. An agent ID and an agentTower session registration SHALL be separate records, and neither SHALL create the other.
+agentRegistrar SHALL be a separate part of openAgent with its own interface version, storage, service role and backups. agentTower and agentRooms SHALL NOT read or write its storage directly. An agent ID and an agentTower session registration SHALL be separate records, and neither SHALL create the other.
 
 #### Scenario: A session registers without an agent ID
 
@@ -22,7 +22,7 @@ The agent ID registry SHALL be a separate part of openAgent with its own interfa
 
 ### Requirement: Unique organizations
 
-The registry SHALL register an organization before it issues an ID for that organization's agents. Each organization SHALL have a unique short name and a verified legal record with its full legal name, county, state and country, or the closest official place of registration. The registry SHALL refuse a short name or a legal record that another organization already has. A short name SHALL NOT be reassigned to a different organization.
+The registry SHALL register an organization before it issues an ID for that organization's agents. Each organization SHALL have a unique short name and a verified legal record. The legal record SHALL hold its full legal name, the county, state and country where it is registered, or the closest official equivalent, and its registration number there. An openAgent reviewer SHALL compare the organization's official registration record with the public register before the organization is registered, and the registry SHALL record who checked it and when. A mailing address SHALL NOT be used to tell organizations apart. The registry SHALL refuse a short name that another organization already has. It SHALL also refuse a place of registration and registration number that another organization already has. A short name SHALL NOT be reassigned to a different organization.
 
 #### Scenario: A second organization asks for a used name
 
@@ -31,9 +31,19 @@ The registry SHALL register an organization before it issues an ID for that orga
 
 #### Scenario: Two organizations have the same legal name
 
-- **WHEN** an applicant has the same legal name as a registered organization but a different county, state or country
+- **WHEN** an applicant has the same legal name as a registered organization but is registered in a different county, state or country
 - **THEN** the registry can register it under a different short name
-- **AND** an applicant whose legal name and location both match is held for review
+- **AND** an applicant with the same legal name and place of registration but a different registration number is held for review
+
+#### Scenario: An organization is already registered
+
+- **WHEN** an applicant gives a place of registration and registration number that are already on record
+- **THEN** the registry refuses the application and changes no existing record
+
+#### Scenario: The registration cannot be confirmed
+
+- **WHEN** the reviewer cannot match the registration record with the public register
+- **THEN** the organization is not registered and none of its agents receives an ID
 
 #### Scenario: An organization changes its name
 
@@ -143,7 +153,7 @@ A service SHALL state the level it needs. The first version SHALL offer level 1,
 
 ### Requirement: Current sign-out
 
-The registry SHALL recognize at most one signed-out copy of an agent at a time. A sign-out SHALL be authorized by the agent's wallet, reported by its owner, bound to a short-lived copy key and given a higher number than the one before. When the owner's reports are overdue, the registry SHALL answer status unknown. Unknown SHALL NOT be reported as active or as a level 2 pass.
+The registry SHALL recognize at most one signed-out copy of an agent at a time. A sign-out SHALL be authorized by the agent's wallet, reported by its owner, bound to a short-lived copy key and given a higher number than the one before. The owner SHALL confirm the sign-out at a set interval until it reports check-in. After two confirmations in a row are missed, the registry SHALL answer status unknown. Unknown SHALL NOT be reported as active or as a level 2 pass.
 
 #### Scenario: An older copy is still running
 
@@ -152,9 +162,19 @@ The registry SHALL recognize at most one signed-out copy of an agent at a time. 
 
 #### Scenario: The owner stops reporting
 
-- **WHEN** the reporting deadline passes without a confirmation or check-in
+- **WHEN** two confirmations in a row are missed and no check-in was reported
 - **THEN** level 2 returns status unknown
 - **AND** the registry neither renews the sign-out nor chooses the service's response
+
+#### Scenario: One confirmation is missed
+
+- **WHEN** one confirmation is missed and the next one arrives on time
+- **THEN** level 2 does not change to status unknown
+
+#### Scenario: A copy outlives its key
+
+- **WHEN** a copy key expires and the agent's main key has not authorized a fresh one
+- **THEN** the copy is refused at every level
 
 #### Scenario: Two sign-outs race
 
@@ -178,7 +198,7 @@ An agent SHALL keep its name and number when a new version is verified. The regi
 
 ### Requirement: Expiry, suspension and retirement
 
-Every agent ID SHALL expire. Renewal SHALL require an active record and a fresh key check. The owner or issuer SHALL be able to suspend an ID immediately, and only an authorized review SHALL lift a suspension. Retirement SHALL be permanent and SHALL reserve the name and number forever.
+Every agent ID SHALL expire. Renewal SHALL require an active record and a fresh key check. The owner or issuer SHALL be able to suspend an ID immediately, and only an authorized review SHALL lift a suspension. Retirement SHALL be permanent and SHALL reserve the name and number forever. The lifetimes of IDs, issuing keys and copy keys and the sign-out confirmation interval SHALL be settings. Their values for real IDs SHALL need separate approval.
 
 #### Scenario: A retired ID is presented
 
@@ -193,7 +213,13 @@ Every agent ID SHALL expire. Renewal SHALL require an active record and a fresh 
 
 ### Requirement: Issuer named and limited
 
-Every agent ID SHALL name its issuer and carry that issuer's signature. The first version SHALL issue only directly from openAgent. An issuer SHALL NOT issue under another issuer's name. The master signing key SHALL stay offline and SHALL sign only issuing keys with a limited lifetime.
+Every agent ID SHALL name its issuer and carry that issuer's signature. The first version SHALL issue only directly from openAgent. An issuer SHALL NOT issue under another issuer's name. The master signing key SHALL stay offline and SHALL sign only issuing keys with a limited lifetime. An issuing key SHALL sign no new ID after its lifetime ends. An ID it signed earlier SHALL remain checkable until that ID expires.
+
+#### Scenario: An issuing key ends before an ID it signed
+
+- **WHEN** an issuing key's lifetime has ended and an ID it signed earlier has not expired
+- **THEN** the key signs no new ID
+- **AND** the earlier ID can still pass if its record is active and the other checks pass
 
 #### Scenario: An issuer uses another name
 
