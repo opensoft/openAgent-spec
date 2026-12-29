@@ -13,4 +13,27 @@ The service profile here is local to openAgent. [The upstream collaboration desi
 
 The trusted resolver supplies immutable domain/project scope, principal, session instance, device, runtime, registration revision, proof expiry and any independent reply grant. An adapter may discover an agent without being authorized to issue it a binding. Local registration data stays outside the message ledger.
 
-The v1 profile advertises operations through `GET /capabilities`. Each API call specifies its component major and authorization profile. Missing or unsupported required semantics fail before the service accepts a mutation. Other clients can negotiate the two components independently.
+## Negotiation
+
+Tower and Rooms negotiate separately. A client reads `GET /capabilities`, then compares the major version, authorization profile and operations it needs from each component. It sends no conversation data for an operation the component does not advertise. It ignores descriptive fields it does not recognize. The browser is served by the service itself. It declares major 1 and `bound-v1` without reading `/capabilities`, so a page left open across an upgrade is refused by the service.
+
+| Request header | Rule |
+| --- | --- |
+| `X-API-Major` | One line, equal to the component's advertised major |
+| `X-Authorization-Profile` | One line, equal to the component's advertised profile |
+| `X-Require` | Optional. Comma-separated operations on one or more lines. The component must advertise all of them. |
+
+Anything else receives HTTP 409 with `{"error": "incompatible"}`. The refusal comes before the service resolves an identity, reads a conversation or writes a record. It applies to reads as well, because the first poll can record an assignment. A repeated version or profile line is refused even when one of the values is supported. When one component changes its major or profile, clients of the other are unaffected.
+
+The code leg's `tests/test_negotiation.py` sends 11 unsupported declarations to every API route during a complete exchange and compares every stored row before and after. Each request then succeeds with supported headers. A route missing from the exchange fails the test.
+
+### Open with the contract owners
+
+Task 1.2 stays open until the owners settle these points. The [upstream draft](https://github.com/opensoft/openXfactory/blob/b47a6c3e8524a92be1973c8f9f0668e7a1ed2cd2/openspec/changes/standardize-agent-collaboration-tools/design.md) has not been adopted.
+
+| Question | openAgent today | Other positions |
+| --- | --- | --- |
+| Can a component serve several majors at once? | Advertises one major. The client matches it. | The upstream draft has the client send its supported majors and the service return the negotiated one. The openAgent design also says "supported major versions". |
+| What is a receipt mode? | Not advertised, although the ratified requirement calls for it. | Upstream separates idle wake, end-of-turn hook, prompt-time alert and manual read. The openAgent ledger separates accepted, delivered, acknowledged and answered. |
+| How much does a refusal explain? | One fixed error. The client consults `/capabilities`. | AgentTower's local app contract returns both versions. Upstream limits diagnostics to the caller's authorized scope. |
+| Who defines `bound-v1`? | A name local to openAgent. | No neutral authorization profile has been published. |
