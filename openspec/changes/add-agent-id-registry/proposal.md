@@ -1,6 +1,6 @@
 # Agent IDs that other services can check
 
-**Proposed for review.** This change issues no IDs, creates no signing keys and approves no deployment. [Design](design.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
+**Ratified on 2026-12-28 for implementation and isolated testing.** [Decision and scope](ratification.md). Real IDs, signing keys and deployment still need separate approval. [Design](design.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
 
 ## Why
 
@@ -18,7 +18,7 @@ Websites solved a similar problem with certificates from issuers that browsers t
 - Offer two levels of checking in the first version: a genuine ID with its wallet key, and current status with the signed-out copy. Record baselines and measure live challenges, but let no service rely on them yet.
 - Write a **fingerprint of the registry's history to public blockchains**, so nobody can change that history unnoticed, openAgent included. Names, numbers and records stay off the chain.
 
-**Scope change to ratify.** The [ratified architecture](../establish-openagent-architecture/design.md) lists issuing credentials as outside its scope. Accepting this proposal would allow openAgent to issue agent IDs and nothing else. Standing access, workload credentials and dispatch stay outside.
+**Scope change.** The [ratified architecture](../establish-openagent-architecture/design.md) lists issuing credentials as outside its scope. The [decision](ratification.md) lets openAgent issue agent IDs and nothing else. Standing access, workload credentials and dispatch stay outside.
 
 ## Capabilities
 

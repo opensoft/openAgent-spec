@@ -1,12 +1,12 @@
 # Agent ID registry design
 
-**Proposed for review.** [Proposal](proposal.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
+**Ratified for implementation and isolated testing.** [Decision](ratification.md) · [Proposal](proposal.md) · [Requirements](specs/agent-id-registry/spec.md) · [Tasks](tasks.md)
 
 ## Context
 
 openAgent today has two parts. agentTower finds a running session, and agentRooms keeps conversations. Neither can tell an outside service that an agent is the one its ID names.
 
-This design adds a third part, **agentRegistrar**. The project owner settled its main choices on 2026-12-27 and the remaining recommendations on 2026-12-28, so every choice marked **Settled** is agreed. That does not ratify this proposal. What is still undecided is under [Open Questions](#open-questions).
+This design adds a third part, **agentRegistrar**. The project owner settled its main choices on 2026-12-27 and the remaining recommendations on 2026-12-28, so every choice marked **Settled** is agreed. The [decision record](ratification.md) says what the ratification covers. What is still undecided is under [Open Questions](#open-questions).
 
 ### Words used here
 
@@ -260,7 +260,7 @@ For example, Example Clinic East keeps its own registry. Its partners accept tho
 
 ## Migration Plan
 
-1. Agree on this proposal, then open the openMFA and openWallet proposals.
+1. Open the openMFA and openWallet proposals.
 2. Build the registry in isolation with synthetic owners, agents and signing keys.
 3. Demonstrate levels 1 and 2, recovery and refusal cases. Run the starter test set on synthetic agents.
 4. Seek separate approval to measure baselines and live challenges on the project's own agents.

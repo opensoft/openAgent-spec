@@ -1,12 +1,12 @@
 # Delivery sequence
 
-Sections 2 to 6 begin only after the project owner ratifies the [proposal](proposal.md). Use synthetic owners, agents and signing keys throughout sections 1 to 5. Those sections issue no real ID.
+The project owner [ratified the proposal](ratification.md) on 2026-12-28. Implementation and isolated testing are approved. Use synthetic owners, agents and signing keys throughout sections 1 to 5. Those sections issue no real ID.
 
 ## 1. Settle the decisions
 
 - [x] 1.1 Review the recommended choices in the [design](design.md) and record each as accepted, changed or rejected. All were accepted on 2026-12-28.
 - [x] 1.2 Decide the questions that block building: the component's name, what proves an organization's legal record, the lifetimes used in tests and the sign-out confirmation interval. Recorded in the design on 2026-12-28.
-- [ ] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside.
+- [x] 1.3 Record the scope change that allows openAgent to issue agent IDs. Confirm that standing access, workload credentials and dispatch remain outside. See the [decision record](ratification.md).
 - [ ] 1.4 Request Opensoft's IANA company number. Once it is assigned, record the number, its contact and the branch reserved for openAgent. Keep using the example number until real IDs are approved.
 - [ ] 1.5 Link the change from the specification README files and align "registration" wording with any live communication pilot in progress.
 
