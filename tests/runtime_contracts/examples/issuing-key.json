@@ -1,0 +1,10 @@
+{
+  "profile": "openagent.issuing-key.v0",
+  "alg": "Ed25519",
+  "key_ref": "sha256:109bda429d8d15596b178fb1d17b656a10eeca41b0bad848c9555c3d25ec7249",
+  "issuer": "openagent",
+  "issuing_key": "b3P6qo51-2tmBI9xve17Z9ihCRq_hyN7HfVsk_gHe50",
+  "not_before": 1799913600,
+  "expires_at": 1807689600,
+  "signature": "gaN2s4MON06LQrfr0LMpRejfsdGIQL-vixVFpLIYOmAQlKEuKuomauoY9ulfP_gfessHueESE9pqC9XEF69HAA"
+}

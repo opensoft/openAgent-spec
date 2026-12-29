@@ -18,7 +18,7 @@ The project owner [ratified the proposal](ratification.md) on 2026-12-28. Implem
 - [ ] 2.3 Ask the openMFA and openWallet owners to record openAgent as the official agent record.
 - [ ] 2.4 Agree with openWallet on one shared log format, blockchain writer and checking tool. Recheck the chain facts in its design, including how long ordinary Kaspa nodes keep data.
 - [ ] 2.5 Record self-checking by services as a later openWallet change.
-- [ ] 2.6 Publish draft formats for the agent ID, the application and the status statement. Agree on them with openMFA and openWallet.
+- [ ] 2.6 Publish draft formats for the agent ID, the application and the status statement. Agree on them with openMFA and openWallet. The [draft formats](formats.md) cover the signed records. The application is not drafted yet.
 - [ ] 2.7 Settle the matching changes that openMFA and openWallet still need. The [list](alignment.md#still-to-change-in-the-other-two) names them.
 
 ## 3. Define the starter test set

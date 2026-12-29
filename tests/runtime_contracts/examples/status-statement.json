@@ -1,0 +1,17 @@
+{
+  "profile": "openagent.status-statement.v0",
+  "alg": "Ed25519",
+  "key_ref": "sha256:5b4075de6523ee24841882a5cb43fad3a629bf237b909d07449108454b46f9da",
+  "issuer": "openagent",
+  "nonce": "8BP_MMvlipABgb7XbVpI5i7EZ4CAXCYHQMJ2bTIxBn8",
+  "agent_number": "1.3.6.1.4.1.32473.1.10427",
+  "agent_id_digest": "sha256:49587e61497e55fda1950f0c3f298ce895dadaa614fd6ee6b6858fd474a1d394",
+  "copy_key": "sha256:1587d3294bc9d2dc38e8228a9372e1c8d305589a38b538cda154d6762b17da77",
+  "id_status": "active",
+  "copy_key_usable": true,
+  "signed_out": true,
+  "confirmations_overdue": false,
+  "issued_at": 1800000710,
+  "expires_at": 1800000770,
+  "signature": "3gY_TUcBPX6r1P8WUuBu2zi6Scd4Xa_9_q1y_btvwHToIu0q8wqvYt7xixVs-xJ-xKcX2F1sh1vyNEy870qRBQ"
+}
