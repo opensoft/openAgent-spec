@@ -125,7 +125,7 @@ The registry SHALL issue an agent ID only after the owner proves authority over 
 
 ### Requirement: Protected baseline
 
-The registry SHALL store each baseline sealed so that only openMFA can read it, with openMFA's signature and the test set version. openMFA SHALL read a baseline only for a test or check in progress. It SHALL delete its own sealed copy when the registry confirms storage or when the run's deadline passes, whichever comes first. The registry, an owner or a service SHALL NOT receive its contents.
+The registry SHALL store each baseline sealed so that only openMFA can read it, with openMFA's signature and the test set version. It SHALL keep the newest lock that openMFA signed for each baseline beside it, and SHALL NOT be able to open either one. openMFA SHALL read a baseline only for a test or check in progress. It SHALL delete its own sealed copy when the registry confirms storage or when the run's deadline passes, whichever comes first. The registry, an owner or a service SHALL NOT receive its contents.
 
 #### Scenario: A service asks for a baseline
 
@@ -173,7 +173,7 @@ Each check SHALL use a new, unpredictable message that names the requesting serv
 
 ### Requirement: Status stated after the key check
 
-The registry SHALL state an agent's status only when openMFA asks for it during a check that the registry started. The registry SHALL read the status when that request arrives and SHALL answer with a signed statement that expires shortly. The statement SHALL repeat the random value from openMFA's request and name the agent, the ID presented and the key. It SHALL say whether the ID is active, suspended, expired or retired, whether the key belongs to the signed-out copy and whether the owner's confirmations are overdue. The registry SHALL NOT send a status before openMFA asks.
+The registry SHALL state an agent's status only when openMFA asks for it during a check that the registry started. The registry SHALL read the status when that request arrives and SHALL answer with a signed statement that expires shortly. The statement SHALL repeat the random value from openMFA's request and name the agent, the ID presented and the key. It SHALL say whether the ID is active, suspended, expired or retired, whether the key can still be used, whether the key belongs to the signed-out copy and whether the owner's confirmations are overdue. The registry SHALL NOT send a status before openMFA asks.
 
 #### Scenario: An ID is suspended during a check
 
@@ -187,12 +187,12 @@ The registry SHALL state an agent's status only when openMFA asks for it during 
 
 ### Requirement: Service-chosen levels and signed results
 
-A service SHALL state the level it needs and give its own reference for the check. The first version SHALL offer level 1, a genuine ID and an unexpired copy key, and level 2, which adds current status and the signed-out copy. Every higher level SHALL include level 2. An ID that the registry knows is suspended, expired or retired SHALL NOT pass at any level. A check SHALL end as passed, unknown or refused. openMFA SHALL sign a result only when a check ends as passed or unknown. The result SHALL name the outcome, the level, the agent's name and full number, the service, the service's reference, the time and an expiry of at most 60 seconds. It SHALL list each check performed with its outcome, whether openMFA checked it or the registry stated it, and each check not performed. A result SHALL contain no baseline, score, test question or answer.
+A service SHALL state the level it needs and give its own reference for the check. The first version SHALL offer level 1, a genuine and active ID with a copy key that can still be used, and level 2, which adds the signed-out copy and its owner's confirmations. Every higher level SHALL include level 2. An ID that the registry knows is suspended, expired or retired SHALL NOT pass at any level. A check SHALL end as passed, unknown or refused. openMFA SHALL sign a result only when a check ends as passed or unknown. The result SHALL name the outcome, the level, the agent's name and full number, the service, the service's reference, the time and an expiry of at most 60 seconds. It SHALL list each check performed with its outcome, whether openMFA checked it or the registry stated it, and each check not performed. A result SHALL contain no baseline, score, test question or answer.
 
 #### Scenario: A service asks for level 1
 
 - **WHEN** an agent with a genuine ID passes the key check at level 1
-- **THEN** the result reports that sign-out, setup and live behavior were not checked and that current status is not confirmed
+- **THEN** the result reports that the registry stated the ID is active and that sign-out, setup and live behavior were not checked
 
 #### Scenario: A service asks for a level that is not offered
 

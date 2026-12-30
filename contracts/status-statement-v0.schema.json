@@ -1,7 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:openagent:status-statement:v0",
-  "$comment": "Draft for review. Not ratified.",
   "title": "The registry's answer about one agent ID and one copy key at one moment",
   "type": "object",
   "additionalProperties": false,

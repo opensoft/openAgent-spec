@@ -60,7 +60,7 @@ The project owner agreed to these choices on 2026-12-29. Agreeing to a choice do
 
 | Choice | Why |
 | --- | --- |
-| Add `copy_key_usable` to the status statement | The approved text has no way to say that a key has just ended. A copy checked in between the key check and the status could still pass level 1. |
+| Add `copy_key_usable` to the status statement | The earlier rule had no way to say that a key has just ended. A copy checked in between the key check and the status could still pass level 1. |
 | Use a separate status key that openMFA's operator configures | The master key may sign only issuing keys, and an issuing key should not be in use for every check |
 | Give a registry a short name for records and a domain name for its role as a service | Its web address can then change without replacing every ID |
 | Write organization short names in lower-case letters, digits and hyphens | Names that differ only by case or punctuation are already refused |

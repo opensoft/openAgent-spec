@@ -1,7 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:openagent:agent-id:v0",
-  "$comment": "Draft for review. Not ratified.",
   "title": "An agent ID",
   "type": "object",
   "additionalProperties": false,
