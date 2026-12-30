@@ -1,6 +1,6 @@
-# Draft record formats
+# Record formats
 
-**Draft for review. None of these formats is ratified.** This page covers the signed records that openAgent, openWallet and openMFA exchange, and details the three that openAgent signs. [Requirements](specs/agent-id-registry/spec.md) · [Design](design.md)
+**openAgent's three formats were ratified on 2026-12-29 for implementation and isolated testing only.** The [decision record](ratification.md) lists the exact files. openWallet and openMFA record their own. This page covers the signed records that openAgent, openWallet and openMFA exchange, and details the three that openAgent signs. [Requirements](specs/agent-id-registry/spec.md) · [Design](design.md)
 
 ## The eight records
 
@@ -56,7 +56,7 @@ The ratified challenge and challenge proof are used as they are. The application
 
 ## Agreed choices
 
-The project owner agreed to these choices on 2026-12-29. Agreeing to a choice does not ratify a format.
+The project owner agreed to these choices on 2026-12-29.
 
 | Choice | Why |
 | --- | --- |
