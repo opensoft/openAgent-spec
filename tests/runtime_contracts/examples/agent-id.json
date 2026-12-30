@@ -1,0 +1,13 @@
+{
+  "profile": "openagent.agent-id.v0",
+  "alg": "Ed25519",
+  "key_ref": "sha256:c70d473b6ed615d0b5057a0a12762fd7cc93aa87aeb8e6faaacc695a713de281",
+  "issuer": "openagent",
+  "id": "agent-id:example-0001",
+  "agent_name": "example-works/W-17",
+  "agent_number": "1.3.6.1.4.1.32473.1.10427",
+  "main_key": "DD3QU61IVB3XEwgdbpRbkZgBeh19AM38it8WxtWzUn8",
+  "issued_at": 1800000700,
+  "expires_at": 1831536700,
+  "signature": "INq41vezYMAHUb0_bvUDDc5P9spicpdmvGhCcxvrXJCSFgosGn-VHTOieWt59ibn5UHH-L6L4vTwGVmYdhiTCg"
+}

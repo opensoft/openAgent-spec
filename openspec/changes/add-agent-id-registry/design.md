@@ -130,7 +130,7 @@ sequenceDiagram
 - Finish as **complete** or **incomplete**, with no score and no pass mark. An incomplete run issues nothing.
 - Let openMFA own the questions and keep them private. The registry stores only the version and the baseline.
 
-Only openMFA can read a baseline, and only during a test or check. The registry stores it sealed to openMFA and signed by openMFA, so registry operators can neither read it nor change it unnoticed. openMFA keeps its sealed copy only until the registry confirms storage or the run's deadline passes. One lost reply then does not force a full retest.
+Only openMFA can read a baseline, and only during a test or check. The registry stores it sealed to openMFA and signed by openMFA, so registry operators can neither read it nor change it unnoticed. Beside it, the registry keeps the newest lock, a separate signed record that lets only openMFA open the baseline. openMFA keeps its sealed copy only until the registry confirms storage or the run's deadline passes. One lost reply then does not force a full retest.
 
 The application needs a copy key because the main key never answers a test or a check. The main key signs the copy key's authorization, and the registry verifies that signature. **Settled:** the first copy key becomes the agent's first sign-out when the ID is issued.
 
@@ -138,8 +138,8 @@ The application needs a copy key because the main key never answers a test or a 
 
 | Level | What it checks | First version |
 | --- | --- | --- |
-| 1 | The ID is genuine and one of the agent's unexpired copy keys answers | Yes |
-| 2 | Level 1, plus the ID is active and this is the signed-out copy | Yes |
+| 1 | The ID is genuine and active, and one of the agent's unexpired copy keys answers | Yes |
+| 2 | Level 1, plus this is the signed-out copy | Yes |
 | 3 | Level 2, plus the setup matches the verified version | Later |
 | 4 | Level 2, plus a live challenge matches the baseline | Measured only |
 

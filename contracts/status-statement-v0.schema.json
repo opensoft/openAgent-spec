@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openagent:status-statement:v0",
+  "title": "The registry's answer about one agent ID and one copy key at one moment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "alg",
+    "issuer",
+    "key_ref",
+    "nonce",
+    "agent_number",
+    "agent_id_digest",
+    "copy_key",
+    "id_status",
+    "copy_key_usable",
+    "signed_out",
+    "confirmations_overdue",
+    "issued_at",
+    "expires_at",
+    "signature"
+  ],
+  "properties": {
+    "profile": {
+      "const": "openagent.status-statement.v0"
+    },
+    "alg": {
+      "const": "Ed25519"
+    },
+    "issuer": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?!\\n)",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The registry's short name, which does not change if its web address does."
+    },
+    "key_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "The registry's status key, which signs nothing else. Written as the SHA-256 of the 32 raw public key bytes."
+    },
+    "nonce": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "The random value from openMFA's status request, repeated exactly."
+    },
+    "agent_number": {
+      "type": "string",
+      "pattern": "^1\\.3\\.6\\.1\\.4\\.1(\\.(0|[1-9][0-9]{0,18})){3,8}$(?!\\n)",
+      "maxLength": 192,
+      "description": "The agent's full number, always exchanged as text."
+    },
+    "agent_id_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "Digest of the complete signed agent ID that was presented."
+    },
+    "copy_key": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "The copy key that answered the challenge. Written as the SHA-256 of the 32 raw public key bytes."
+    },
+    "id_status": {
+      "enum": [
+        "active",
+        "suspended",
+        "expired",
+        "retired"
+      ],
+      "description": "Status of the ID that was presented. A replaced ID is expired."
+    },
+    "copy_key_usable": {
+      "type": "boolean",
+      "description": "False once the key has expired, was checked in, or its main key was replaced."
+    },
+    "signed_out": {
+      "type": "boolean",
+      "description": "True only for the copy that its owner has signed out now."
+    },
+    "confirmations_overdue": {
+      "type": "boolean",
+      "description": "True after two confirmations in a row were missed."
+    },
+    "issued_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "When the registry read the status. Whole seconds since 1970-01-01 UTC."
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "At most 60 seconds after issued_at. Whole seconds since 1970-01-01 UTC."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+      "minLength": 86,
+      "maxLength": 86
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "copy_key_usable": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "signed_out": {
+            "const": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "signed_out": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "confirmations_overdue": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

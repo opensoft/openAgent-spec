@@ -15,7 +15,7 @@ Websites solved a similar problem with certificates from issuers that browsers t
 - Issue an **agent ID**, a signed statement that ties the name and number to the agent's main key. The agent's own openWallet holds the ID and its keys. Only openAgent issues IDs in the first version.
 - Require a set of tests before the first ID. The answers become the agent's **baseline**, like the photo on an ID card. They are not a safety or skill grade.
 - Let a service ask openAgent to check an agent. openMFA runs the check against openAgent's record and signs a short-lived result. The service then makes its own decision.
-- Offer two levels of checking in the first version: a genuine ID whose agent answers with an unexpired key, and current status with the signed-out copy. Record baselines and measure live challenges, but let no service rely on them yet.
+- Offer two levels of checking in the first version: a genuine, active ID whose agent answers with an unexpired key, and the signed-out copy. Record baselines and measure live challenges, but let no service rely on them yet.
 - Write a **fingerprint of the registry's history to public blockchains**, so nobody can change that history unnoticed, openAgent included. Names, numbers and records stay off the chain.
 
 **Scope change.** The [ratified architecture](../establish-openagent-architecture/design.md) lists issuing credentials as outside its scope. The [decision](ratification.md) lets openAgent issue agent IDs and nothing else. Standing access, workload credentials and dispatch stay outside.

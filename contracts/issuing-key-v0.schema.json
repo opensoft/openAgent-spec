@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:openagent:issuing-key:v0",
+  "title": "A key the registry may use to sign agent IDs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile",
+    "alg",
+    "issuer",
+    "key_ref",
+    "issuing_key",
+    "not_before",
+    "expires_at",
+    "signature"
+  ],
+  "properties": {
+    "profile": {
+      "const": "openagent.issuing-key.v0"
+    },
+    "alg": {
+      "const": "Ed25519"
+    },
+    "issuer": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$(?!\\n)",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "The registry's short name, which does not change if its web address does."
+    },
+    "key_ref": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "minLength": 71,
+      "maxLength": 71,
+      "description": "The offline master key that signed this record. Written as the SHA-256 of the 32 raw public key bytes."
+    },
+    "issuing_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$",
+      "minLength": 43,
+      "maxLength": 43,
+      "description": "The key that may sign agent IDs. 32 raw Ed25519 public key bytes in unpadded base64url."
+    },
+    "not_before": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "The first moment the key may sign. Whole seconds since 1970-01-01 UTC."
+    },
+    "expires_at": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "From this moment the key signs no new ID. IDs it signed earlier stay checkable. Whole seconds since 1970-01-01 UTC."
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{85}[AQgw]$",
+      "minLength": 86,
+      "maxLength": 86
+    }
+  }
+}
