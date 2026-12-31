@@ -1,6 +1,6 @@
 # Four decisions to finish task 1.2
 
-**Draft for the contract owners. Nothing here is decided.** [Task 1.2](tasks.md) asks for version negotiation agreed with those owners, and for proof that unsupported requests fail before any write. The proof exists. The [current rules](../../../specs/001-isolated-communication/interfaces.md#negotiation) are built and tested in isolation. These four questions are what remains.
+**Accepted for openAgent on 2026-12-31, for isolated testing only.** The agentTower, agentRooms and openXfactory owners have not answered, so nothing is agreed with them yet. [Task 1.2](tasks.md) asks for version negotiation agreed with those owners, and for proof that unsupported requests fail before any write. The proof exists. The [current rules](../../../specs/001-isolated-communication/interfaces.md#negotiation) are built and tested in isolation. These four questions are what remains.
 
 | Question | Recommendation | Owners to ask |
 | --- | --- | --- |
@@ -114,9 +114,9 @@ AgentTower's local contract can stay as it is.
 | Grants | An agent asks or answers only under a separate, current grant with an expiry and a finite budget. A question gets at most one answer from the agent it was sent to. |
 | Limits | A message or an identity never grants a command, a credential or work. |
 
-## If these are accepted
+## What changes when this is built
 
-`GET /capabilities` would look like this. Operations and limits are shortened here and otherwise unchanged. The states are the ones recorded today.
+None of this is built yet. `GET /capabilities` would look like this. Operations and limits are shortened here and otherwise unchanged. The states are the ones recorded today.
 
 ```json
 {
@@ -147,11 +147,11 @@ AgentTower's local contract can stay as it is.
 
 ## Answers
 
-The openAgent project owner can approve the openAgent side for isolated testing, as with the [earlier decision](ratification.md). Task 1.2 closes when the other owners have answered too. An approval here covers no pilot or deployment.
+The openAgent project owner accepted all four recommendations on 2026-12-31. The [decision record](ratification.md) names the exact revision. The approval covers isolated testing only, not a pilot or deployment. Task 1.2 closes when the other owners have answered too.
 
 | Question | openAgent | agentTower | agentRooms | openXfactory |
 | --- | --- | --- | --- | --- |
-| 1. Several majors | Open | Open | Open | Open |
-| 2. Receipt mode | Open | Open | Open | Open |
-| 3. Refusals | Open | Open | Open | Open |
-| 4. `bound-v1` | Open | Not needed | Not needed | Open |
+| 1. Several majors | Accepted | Open | Open | Open |
+| 2. Receipt mode | Accepted | Open | Open | Open |
+| 3. Refusals | Accepted | Open | Open | Open |
+| 4. `bound-v1` | Accepted | Not needed | Not needed | Open |

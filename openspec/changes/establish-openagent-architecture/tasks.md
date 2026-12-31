@@ -7,7 +7,7 @@ See [isolated results and evidence gaps](../../../specs/001-isolated-communicati
 ## 1. Agree on the interfaces
 
 - [x] 1.1 Compare the proposed service with the published Tower and Rooms interfaces or drafts. Record each gap, owning project, compatible version and conformance case in a matrix.
-- [ ] 1.2 Define independent version and capability negotiation with the contract owners. Demonstrate that unsupported authorization semantics fail before any write. The refusal is demonstrated. Four [draft decisions](negotiation.md) await the owners.
+- [ ] 1.2 Define independent version and capability negotiation with the contract owners. Demonstrate that unsupported authorization semantics fail before any write. The refusal is demonstrated. Four [decisions](negotiation.md) are accepted for openAgent and await the other owners.
 - [x] 1.3 Define test identities, two communities, a browser, two agent runtimes and a simulated clock. Confirm identical names across communities disclose no membership.
 
 ## 2. Deliver one conversation in isolation
