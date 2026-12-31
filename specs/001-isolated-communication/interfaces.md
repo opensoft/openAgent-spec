@@ -25,11 +25,13 @@ Tower and Rooms negotiate separately. A client reads `GET /capabilities`, then c
 
 Anything else receives HTTP 409 with `{"error": "incompatible"}`. The refusal comes before the service resolves an identity, reads a conversation or writes a record. It applies to reads as well, because the first poll can record an assignment. A repeated version or profile line is refused even when one of the values is supported. When one component changes its major or profile, clients of the other are unaffected.
 
+A request must also carry exactly one `Authorization` line. A missing or repeated line receives HTTP 401 with `{"error": "sign_in"}`, also before any record changes.
+
 The code leg's `tests/test_negotiation.py` sends 11 unsupported declarations to every API route during a complete exchange and compares every stored row before and after. Each request then succeeds with supported headers. A route missing from the exchange fails the test.
 
 ### Open with the contract owners
 
-Task 1.2 stays open until the owners settle these points. The [upstream draft](https://github.com/opensoft/openXfactory/blob/b47a6c3e8524a92be1973c8f9f0668e7a1ed2cd2/openspec/changes/standardize-agent-collaboration-tools/design.md) has not been adopted.
+Task 1.2 stays open until the owners settle these points. The openAgent project owner accepted [a recommendation for each](../../openspec/changes/establish-openagent-architecture/negotiation.md) on 2026-12-31 for isolated testing. The other owners have not answered, and the code still behaves as described above. The [upstream draft](https://github.com/opensoft/openXfactory/blob/b47a6c3e8524a92be1973c8f9f0668e7a1ed2cd2/openspec/changes/standardize-agent-collaboration-tools/design.md) has not been adopted.
 
 | Question | openAgent today | Other positions |
 | --- | --- | --- |
