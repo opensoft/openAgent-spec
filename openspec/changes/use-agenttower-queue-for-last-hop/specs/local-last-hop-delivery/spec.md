@@ -119,7 +119,7 @@ A session SHALL send and reply through the local tower commands. The local tower
 
 ### Requirement: Three delivery states and read
 
-The service SHALL let a sender see, separately, that the sender's local tower accepted the message, that the service accepted it, that it was delivered and that it was read. Delivered SHALL mean the recipient's local tower placed the mail notice for the current assignment. Read SHALL mean the assigned session picked the message up. Read SHALL be recorded separately from an explicit acknowledgement, which remains available. A sender with no local tower SHALL see the states from service acceptance onward.
+The service SHALL let a sender see, separately, that the sender's local tower accepted the message, that the service accepted it, that it was delivered and that it was read. Delivered SHALL mean the recipient's local tower placed the mail notice for the current assignment. Read SHALL mean the assigned session picked the message up. A sender with no local tower SHALL see the states from service acceptance onward.
 
 #### Scenario: The agent is signalled and does not pick up
 
@@ -136,6 +136,15 @@ The service SHALL let a sender see, separately, that the sender's local tower ac
 
 - **WHEN** a person with no local tower sends a message
 - **THEN** the first state they see is acceptance by the service
+
+### Requirement: Read and acknowledgement stay separate
+
+The service SHALL record read separately from an explicit acknowledgement. An assigned session SHALL remain able to acknowledge a message without answering it.
+
+#### Scenario: An agent reads and does not acknowledge
+
+- **WHEN** the assigned session picks a message up and takes no further step
+- **THEN** the sender sees read and does not see acknowledged
 
 ### Requirement: Commands that need no integration
 
