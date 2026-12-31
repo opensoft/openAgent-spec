@@ -55,9 +55,15 @@ The other reading was accepted, delivered, acknowledged and answered. The ledger
 
 - Tower advertises `receipt_modes` and Rooms advertises `receipt_states`.
 - Tower lists a mode only after [task 3.1](tasks.md) proves it for at least one runtime. The first list is `manual-read` alone.
-- The modes of one session come from the trusted resolver with its approved binding. A session cannot claim a mode for itself. Discovery shows them to the person choosing a session, and an unknown mode counts as `manual-read`.
+- The modes of one session come with its approved binding. A session cannot claim a mode for itself. Discovery shows them to the person choosing a session, and an unknown mode counts as `manual-read`.
 - A mode never proves a state. Waking a session does not show that it acknowledged or answered.
 - When a second mode is proven, each delivery also records the mode used. That is an optional field, so it needs no new major.
+
+**With the queue proposal.** The [draft for AgentTower's queue](https://github.com/opensoft/openAgent-spec/blob/af244c464ea7b4274645e58022c568969d9498f2/openspec/changes/use-agenttower-queue-for-last-hop/design.md), in [opensoft/openAgent-spec#7](https://github.com/opensoft/openAgent-spec/pull/7), is not ratified yet. If it is, these rules still hold:
+
+- Its **Read** state, recorded when the agent picks a message up, joins `receipt_states` as `read`. An added state needs no new major. Acknowledged stays beside it.
+- "Accepted by your tower" is recorded on the sender's own machine before Rooms has the message, so Rooms does not advertise it.
+- Its mail notice counts as `idle-wake` only after a test shows an idle session starting a turn because of it. A session outside tmux checks its own mail, which is `manual-read`.
 
 The ratified requirement keeps its wording.
 
@@ -110,7 +116,7 @@ AgentTower's local contract can stay as it is.
 
 ## If these are accepted
 
-`GET /capabilities` would look like this. Operations and limits are shortened here and otherwise unchanged.
+`GET /capabilities` would look like this. Operations and limits are shortened here and otherwise unchanged. The states are the ones recorded today.
 
 ```json
 {
